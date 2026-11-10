@@ -18,7 +18,8 @@ mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [x] 2.2 ABAP Unit do validador — 7 testes verdes (`104` obrigatório, opcional-OK, `100`, `101`, `102`, `103`, caso válido) (2026-10-30) [REQ-30..REQ-33]
 
 ## 3. Ganchos (pacote `ZMM`, entrega por transporte; só chamam o validador)
-- [ ] 3.1 Bloco PAC no `IF_EX_ME_PROCESS_REQ_CUST~CHECK` (`ZCL_IM_ME_PROCESS_REQ_CUST`): lê o cabeçalho (`ZMANB`), calcula a obrigatoriedade (`∈ {CP,CL,AD,DF}`), por item não eliminado chama `ZCL_MM_PAC_REQ_VALIDATOR` e emite `mmpur_message 'E' 'ZMM_PAC' …`; não grava — activo [REQ-30, REQ-33, REQ-35]
+- [x] 3.1 Bloco PAC no `IF_EX_ME_PROCESS_REQ_CUST~CHECK` (`ZCL_IM_ME_PROCESS_REQ_CUST`): lê o cabeçalho (`ZMANB`), calcula a obrigatoriedade (`∈ {CP,CL,AD,DF}`), por item não eliminado chama `ZCL_MM_PAC_REQ_VALIDATOR` e emite `mmpur_message 'E' 'ZMM_PAC' …`; não grava — activo (2026-11-10) [REQ-30, REQ-33, REQ-35]
+      (integrado no 2.º loop do `CHECK` refeito — `ls_item_data`/`ls_header_data`, a seguir à validação 047; bloco de referência em `docs/analise/mudanca4_check_pac_block.abap`)
 - [ ] 3.2 Subtela 0111 (`ZXM02F01` `LCL_PAC~selecionar_item`): substituir os `MESSAGE` com texto literal por mensagens `ZMM_PAC` (`105`/`106`); popup `REUSE_ALV` mantido [REQ-34, REQ-03/D4-03]
 
 ## 4. Verificação
