@@ -16,7 +16,7 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 
 ## 2. Núcleo
 - [ ] 2.1 `ZIF_MM_PAC_MAINT_REPOSITORY` (ler cat/subcat/item, lock/unlock ano, update_desc, apply_transition, write_log, commit, rollback) [REQ-41..REQ-46]
-- [ ] 2.2 `ZCL_MM_PAC_LIFECYCLE` (matriz de transições categoria + item; exigência de motivo) + testes ABAP Unit cobrindo a matriz D-03 e os casos de motivo [REQ-42, REQ-43, REQ-44, REQ-45]
+- [x] 2.2 `ZCL_MM_PAC_LIFECYCLE` (matriz de transições categoria + item; exigência de motivo) — 12 ABAP Unit verdes via ARC-1, activo no DEV (2026-11-30) [REQ-42, REQ-43, REQ-44, REQ-45]
 - [ ] 2.3 `ZCL_MM_PAC_MAINT_REPOSITORY` (Open SQL; `ENQUEUE/DEQUEUE` por ano; `AENAM/AEDAT`; log do motivo; sem commit no update) — activo [REQ-41, REQ-46]
 - [ ] 2.4 `ZCL_MM_PAC_MAINT` orquestrador `prepare`/`write`/`release` + testes com duplos (autorização, atomicidade, sem commit na simulação/erro) [REQ-40, REQ-46]
 
