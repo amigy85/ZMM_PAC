@@ -1,0 +1,35 @@
+# Tasks
+
+Cada tarefa marca-se `- [x]` **depois** de activar no SAP e o teste passar (o utilizador
+confirma). Referência de commit: `[refs: add-pac-catalog-maintenance <n.º>]`. **Depende
+das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
+
+## 0. Preparação
+- [x] 0.1 Decisões **D3-01** (programa próprio), **D3-02** (tabela `ZMM_PAC_STATUS_LOG`),
+      **D3-03** (categorias+itens) registadas como decididas em `proposal.md` (2026-11-30) — bloqueavam o apply
+- [ ] 0.2 D3-04 (transições com motivo) e D3-05 (manutenção altera valor/centro/conta) confirmadas; nº da ordem de transporte registado em `proposal.md`
+
+## 1. Dicionário de dados e mensagens
+- [ ] 1.1 (se D3-02 = tabela) `ZMM_PAC_STATUS_LOG` + data elements/domínio de motivo e tipo de objecto; activados e serializados [D3-02]
+- [ ] 1.2 Objecto de autorização `ZMM_PAC`: `ACTVT 02` activo e serializado [REQ-40]
+- [ ] 1.3 Mensagens `110`–`115` (transição inválida, motivo obrigatório, não autorizado, nada alterado, gravado, ano bloqueado) na classe `ZMM_PAC` serializadas [REQ-40..REQ-46]
+
+## 2. Núcleo
+- [ ] 2.1 `ZIF_MM_PAC_MAINT_REPOSITORY` (ler cat/subcat/item, lock/unlock ano, update_desc, apply_transition, write_log, commit, rollback) [REQ-41..REQ-46]
+- [ ] 2.2 `ZCL_MM_PAC_LIFECYCLE` (matriz de transições categoria + item; exigência de motivo) + testes ABAP Unit cobrindo a matriz D-03 e os casos de motivo [REQ-42, REQ-43, REQ-44, REQ-45]
+- [ ] 2.3 `ZCL_MM_PAC_MAINT_REPOSITORY` (Open SQL; `ENQUEUE/DEQUEUE` por ano; `AENAM/AEDAT`; log do motivo; sem commit no update) — activo [REQ-41, REQ-46]
+- [ ] 2.4 `ZCL_MM_PAC_MAINT` orquestrador `prepare`/`write`/`release` + testes com duplos (autorização, atomicidade, sem commit na simulação/erro) [REQ-40, REQ-46]
+
+## 3. Interface
+- [ ] 3.1 `ZMM_PAC_MAINT` (ecrã: ano; ALV/detalhe de categorias e itens; edição de descrição e status; popup de motivo quando exigido); textos no SE38 [REQ-41..REQ-45]
+- [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93) e 3.º botão no `ZMM_PAC_MENU`; `.tran.xml` + TPOOL serializados [ADR-05]
+
+## 4. Verificação
+- [ ] 4.1 ABAP Unit do lifecycle e do orquestrador verdes, sem regressão nos testes da M1/M5/M4 [REQ-40..REQ-47]
+- [ ] 4.2 ATC sem findings P1/P2 nos objectos novos/alterados
+- [ ] 4.3 Testes manuais em DEV: corrigir descrição; `A→I` e `I→A` de categoria com motivo; `D→A`, `A→B`, `A→F` de item; transição inválida (`F→A`) rejeitada; motivo em falta rejeitado; categoria `I` passa a bloquear no ME51N (REQ-47) [REQ-41..REQ-47]
+- [ ] 4.4 `abapgit_meta.py check` sem erros; pull limpo no DEV
+
+## Nota de âmbito
+Se a secção de itens tornar o conjunto demasiado grande (> ~20 tarefas ao detalhar),
+dividir a manutenção de itens numa mudança própria `add-pac-item-maintenance` (D3-03).

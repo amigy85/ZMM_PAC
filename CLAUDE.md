@@ -228,7 +228,7 @@ Quando uma tarefa depende de um destes, parar e dar ao utilizador as instruçõe
 | D-01 | MASTER_LANGUAGE `P` | **decidida: `P`** | 2026-10-12 |
 | D-02 | `STATUS` só na categoria (`A`/`I`); subcategoria sem status; Item PAC terá `STATUS_PACITEM` (`D/A/B/C/F`, mudança 5) | **decidida** | 2026-10-12 |
 | D-03 | Matrizes de transição: categoria `A`/`I`; Item PAC `D/A/B/C/F` (mudança 5) | **decidida** | 2026-10-12 |
-| D-04 | Manutenção: SM30 ou programa próprio | pendente (mudança 3) | |
+| D-04 | Manutenção: SM30 ou programa próprio | **decidida (= D3-01): programa próprio `ZMM_PAC_MAINT`** (mudança 3) | 2026-11-30 |
 | D-05 | Upload só cria (ADR-01); correcções de descrição/status pela manutenção (mudança 3) | **decidida: aceite** | 2026-10-14 |
 | D-06 | Regex dos códigos validada com o ficheiro real | **decidida: só PAC; regex `^PAC-[A-Z][0-9]{3}$` / subcat `…\.[1-9][0-9]{0,2}$` validada (0 falhas); domínios cat CHAR 8 / subcat CHAR 12 (reais); parser suporta cp1252; aspas proibidas** — ver `docs/testes/D06_achados.md` | 2026-10-13 |
 | D-07 | Intervalo de anos: corrente a corrente + 1 | **decidida** | 2026-10-12 |
