@@ -130,8 +130,14 @@ def cmd_clas(args):
         " <CLSCCINCL>X</CLSCCINCL>",
         " <FIXPT>X</FIXPT>",
         " <UNICODE>X</UNICODE>",
-        "</VSEOCLASS>",
     ]
+    # WITH_UNIT_TESTS: sem esta flag o abapGit NAO traz o include de testes
+    # (*.clas.testclasses.abap) no pull. Emitida se --with-tests for passado OU
+    # se o include ja existir na pasta de destino.
+    test_inc = os.path.join(args.out, name + ".clas.testclasses.abap")
+    if getattr(args, "with_tests", False) or os.path.isfile(test_inc):
+        body.append(" <WITH_UNIT_TESTS>X</WITH_UNIT_TESTS>")
+    body.append("</VSEOCLASS>")
     write_file(os.path.join(args.out, name + ".clas.xml"),
                object_metafile("LCL_OBJECT_CLAS", body))
 
@@ -336,6 +342,8 @@ def cmd_check(args):
             errors.append("{}: falta package.devc.xml".format(rel_dir))
 
         stems = {}   # (nome, tipo) -> {"xml": bool, "code": bool}
+        test_includes = set()      # classes com <nome>.clas.testclasses.abap
+        clas_tests_flag = {}       # <nome> -> o .clas.xml tem <WITH_UNIT_TESTS>
 
         for fname in sorted(filenames):
             fpath = os.path.join(dirpath, fname)
@@ -363,6 +371,11 @@ def cmd_check(args):
             if text is None:
                 errors.append("{}: nao esta em UTF-8 valido".format(rel))
                 continue
+            if fname.endswith(".clas.testclasses.abap"):
+                test_includes.add(fname[:-len(".clas.testclasses.abap")])
+            elif fname.endswith(".clas.xml"):
+                clas_tests_flag[fname[:-len(".clas.xml")]] = (
+                    "<WITH_UNIT_TESTS>" in text)
             if problems:
                 if args.fix:
                     write_file(fpath, text)
@@ -407,6 +420,15 @@ def cmd_check(args):
             elif not entry["code"] and otype not in METADATA_ONLY:
                 warnings.append("{}/{}.{}.xml: metafile sem ficheiro de codigo".format(
                     rel_dir, name, otype))
+
+        # classe com include de testes tem de declarar WITH_UNIT_TESTS, senao o
+        # abapGit nao traz os testes no pull (padrao confirmado no repo ZFI_H2H)
+        for base in sorted(test_includes):
+            if not clas_tests_flag.get(base, False):
+                errors.append(
+                    "{}/{}.clas.xml: tem include de testes mas falta "
+                    "<WITH_UNIT_TESTS>X</WITH_UNIT_TESTS> "
+                    "(abapGit nao traz os testes no pull)".format(rel_dir, base))
 
     report(errors, warnings, fixed)
 
@@ -462,6 +484,8 @@ def main():
     p.add_argument("--name", required=True)
     p.add_argument("--description", required=True)
     p.add_argument("--skeleton", action="store_true", help="gerar tambem o .abap vazio")
+    p.add_argument("--with-tests", action="store_true",
+                   help="marcar WITH_UNIT_TESTS (traz o include de testes no pull)")
     p.set_defaults(func=cmd_clas)
 
     p = sub.add_parser("intf", help="metafile de interface")
