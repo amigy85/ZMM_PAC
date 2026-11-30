@@ -12,6 +12,11 @@ Factos confirmados via ARC-1/serialização (2026-11-30):
 - `ZMM_PAC_ITEM`: `STATUS` (`ZMM_PACITEM_STATUS`, `D/A/B/C/F`), `DESCRIPTION`,
   `AENAM/AEDAT` existem; **não há** campo de motivo nem `AEZET`.
 - `ZMM_PAC_SUBCATG`: sem status (D-02) — só descrição é manutenível.
+- **Desalinhamento encontrado e corrigido nesta mudança:** o domínio `ZMM_PAC_STATUS`
+  (estado da categoria) tinha os valores fixos `D/A/B/C/F` em vez de `A/I` (D-02). Só é
+  usado por `ZMM_PAC_CATG-STATUS` (DD03L) e não há categorias fora de `A/I`; passa a
+  `A` Activa / `I` Inactiva (só metadados — sem conversão de tabela).
+- `ACTVT 02` do objecto `ZMM_PAC` já existe e está activo (`TACTZ`).
 
 ## Matriz de transições (D-03, fonte de verdade desta mudança)
 
@@ -107,4 +112,6 @@ elements/domínio de motivo e de tipo de objecto, mensagens), `ZMM_PAC_CORE` (IN
 ## Open Questions
 - D3-04 (transições que exigem motivo) e D3-05 (manutenção altera valor/centro/conta do
   item?) — não bloqueiam o apply, mas confirmam o âmbito da UI e do validador.
-- Chave definitiva da `ZMM_PAC_STATUS_LOG` (sequencial vs GUID) — detalhe de implementação.
+- ~~Chave da `ZMM_PAC_STATUS_LOG`~~ — **decidida (2026-11-30): GUID `LOG_ID` com
+  `SYSUUID_X16`**, seguindo a tabela de log do repo `ZFI_H2H`. Serialização das tabelas
+  e domínios segue os moldes desse repo (sem `MAINFLAG`, `TABKAT 1`, `DD07V_TAB`).

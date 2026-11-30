@@ -10,8 +10,8 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [ ] 0.2 D3-04 (transições com motivo) e D3-05 (manutenção altera valor/centro/conta) confirmadas; nº da ordem de transporte registado em `proposal.md`
 
 ## 1. Dicionário de dados e mensagens
-- [ ] 1.1 (se D3-02 = tabela) `ZMM_PAC_STATUS_LOG` + data elements/domínio de motivo e tipo de objecto; activados e serializados [D3-02]
-- [ ] 1.2 Objecto de autorização `ZMM_PAC`: `ACTVT 02` activo e serializado [REQ-40]
+- [ ] 1.1 `ZMM_PAC_STATUS_LOG` (chave GUID `SYSUUID_X16`) + domínios/data elements `ZMM_PAC_OBJ_TYPE` (CATG/ITEM), `ZMM_PAC_REASON` (CHAR 120, minúsculas), `ZMM_PAC_LOG_STATUS` (D/A/B/C/F/I); **correcção do domínio `ZMM_PAC_STATUS` para A/I** (D-02; só usado por `ZMM_PAC_CATG-STATUS`, sem dados fora de A/I); activados [D3-02]
+- [x] 1.2 Objecto de autorização `ZMM_PAC`: `ACTVT 02` já activo no DEV (`TACTZ`: 01/02/03, D-09) e serializado — confirmado via ARC-1 (2026-11-30) [REQ-40]
 - [ ] 1.3 Mensagens `110`–`115` (transição inválida, motivo obrigatório, não autorizado, nada alterado, gravado, ano bloqueado) na classe `ZMM_PAC` serializadas [REQ-40..REQ-46]
 
 ## 2. Núcleo

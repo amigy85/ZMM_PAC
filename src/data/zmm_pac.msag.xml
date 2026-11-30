@@ -397,6 +397,42 @@
      <MSGNR>106</MSGNR>
      <TEXT>Sem itens PAC para subcategoria &amp;1 (ano &amp;2)</TEXT>
     </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>110</MSGNR>
+     <TEXT>Transicao de estado &amp;1 para &amp;2 nao permitida</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>111</MSGNR>
+     <TEXT>Motivo obrigatorio para a transicao de &amp;1 para &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>112</MSGNR>
+     <TEXT>Sem autorizacao para manter o catalogo PAC</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>113</MSGNR>
+     <TEXT>Nenhuma alteracao a gravar</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>114</MSGNR>
+     <TEXT>&amp;1 alteracao(oes) gravada(s) no catalogo PAC</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>P</SPRSL>
+     <ARBGB>ZMM_PAC</ARBGB>
+     <MSGNR>115</MSGNR>
+     <TEXT>Ano &amp;1 bloqueado pelo utilizador &amp;2; tente mais tarde</TEXT>
+    </T100>
    </T100>
   </asx:values>
  </asx:abap>
