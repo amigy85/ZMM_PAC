@@ -1,31 +1,35 @@
-CLASS zcl_mm_pac_req_validator DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_MM_PAC_REQ_VALIDATOR definition
+  public
+  final
+  create public .
 
-  PUBLIC SECTION.
+public section.
+
+  types:
     "! Veredicto de um item da RC: ok, ou nº de mensagem ZMM_PAC + variáveis a preencher.
-    TYPES: BEGIN OF ty_verdict,
+    BEGIN OF ty_verdict,
              ok    TYPE abap_bool,
              msgno TYPE symsgno,
              msgv1 TYPE symsgv,
              msgv2 TYPE symsgv,
              msgv3 TYPE symsgv,
-           END OF ty_verdict.
+           END OF ty_verdict .
 
-    METHODS constructor
-      IMPORTING io_reader TYPE REF TO zif_mm_pac_req_reader.
-
+  methods CONSTRUCTOR
+    importing
+      !IO_READER type ref to ZIF_MM_PAC_REQ_READER .
     "! Valida a atribuição PAC de um item da RC (REQ-30..REQ-33). iv_mandatory já traduz a
     "! condição do cabeçalho (ZMANB ∈ {CP,CL,AD,DF}), resolvida pelo chamador (CHECK).
-    METHODS validate_item
-      IMPORTING iv_year      TYPE zmm_pac_year
-                iv_cat       TYPE zmm_pac_cat
-                iv_subcat    TYPE zmm_pac_subcat
-                iv_item      TYPE zmm_e_pac_item
-                iv_mandatory TYPE abap_bool
-      RETURNING VALUE(rs)    TYPE ty_verdict.
-
+  methods VALIDATE_ITEM
+    importing
+      !IV_YEAR type ZMM_PAC_YEAR
+      !IV_CAT type ZMM_PAC_CAT
+      !IV_SUBCAT type ZMM_PAC_SUBCAT
+      !IV_ITEM type ZMM_E_PAC_ITEM
+      !IV_MANDATORY type ABAP_BOOL
+    returning
+      value(RS) type TY_VERDICT .
+protected section.
   PRIVATE SECTION.
     CONSTANTS c_active TYPE c LENGTH 1 VALUE 'A'.
     DATA mo_reader TYPE REF TO zif_mm_pac_req_reader.
@@ -33,7 +37,8 @@ ENDCLASS.
 
 
 
-CLASS zcl_mm_pac_req_validator IMPLEMENTATION.
+CLASS ZCL_MM_PAC_REQ_VALIDATOR IMPLEMENTATION.
+
 
   METHOD constructor.
     mo_reader = io_reader.
@@ -88,5 +93,4 @@ CLASS zcl_mm_pac_req_validator IMPLEMENTATION.
       RETURN.
     ENDIF.
   ENDMETHOD.
-
 ENDCLASS.

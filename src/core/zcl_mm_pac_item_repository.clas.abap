@@ -1,10 +1,11 @@
-CLASS zcl_mm_pac_item_repository DEFINITION
-  PUBLIC
-  CREATE PUBLIC .
+class ZCL_MM_PAC_ITEM_REPOSITORY definition
+  public
+  create public .
 
-  PUBLIC SECTION.
-    INTERFACES zif_mm_pac_item_repository .
+public section.
 
+  interfaces ZIF_MM_PAC_ITEM_REPOSITORY .
+protected section.
   PRIVATE SECTION.
     CONSTANTS:
       c_tab    TYPE tabname    VALUE 'ZMM_PAC_ITEM',
@@ -14,23 +15,21 @@ ENDCLASS.
 
 
 
-CLASS zcl_mm_pac_item_repository IMPLEMENTATION.
+CLASS ZCL_MM_PAC_ITEM_REPOSITORY IMPLEMENTATION.
 
-  METHOD zif_mm_pac_item_repository~read_categories.
-    SELECT mandt, pac_year, pac_cat, pac_cat_desc, status,
-           valid_from, valid_to, ernam, erdat, erzet, aenam, aedat
-      FROM zmm_pac_catg
-      WHERE pac_year = @iv_year
-      INTO CORRESPONDING FIELDS OF TABLE @rt_cat.
+
+  METHOD zif_mm_pac_item_repository~commit.
+    COMMIT WORK.
   ENDMETHOD.
 
 
-  METHOD zif_mm_pac_item_repository~read_subcategories.
-    SELECT mandt, pac_year, pac_subcat, pac_cat, pac_subcat_desc,
-           valid_from, valid_to, ernam, erdat, aenam, aedat, erzet
-      FROM zmm_pac_subcatg
-      WHERE pac_year = @iv_year
-      INTO CORRESPONDING FIELDS OF TABLE @rt_subcat.
+  METHOD zif_mm_pac_item_repository~insert_new.
+    TRY.
+        INSERT zmm_pac_item FROM TABLE @it_item.
+      CATCH cx_sy_open_sql_db.
+        RAISE EXCEPTION TYPE zcx_mm_pac
+          EXPORTING textid = zcx_mm_pac=>db_insert_failed.
+    ENDTRY.
   ENDMETHOD.
 
 
@@ -51,18 +50,6 @@ CLASS zcl_mm_pac_item_repository IMPLEMENTATION.
       RAISE EXCEPTION TYPE zcx_mm_pac
         EXPORTING textid = zcx_mm_pac=>year_locked.
     ENDIF.
-  ENDMETHOD.
-
-
-  METHOD zif_mm_pac_item_repository~unlock_year.
-    DATA lv_varkey TYPE rstable-varkey.
-    lv_varkey = iv_year.
-    CALL FUNCTION 'DEQUEUE_E_TABLE'
-      EXPORTING
-        mode_rstable = 'E'
-        tabname      = c_tab
-        varkey       = lv_varkey
-        _scope       = '1'.
   ENDMETHOD.
 
 
@@ -91,36 +78,6 @@ CLASS zcl_mm_pac_item_repository IMPLEMENTATION.
   ENDMETHOD.
 
 
-  METHOD zif_mm_pac_item_repository~insert_new.
-    TRY.
-        INSERT zmm_pac_item FROM TABLE @it_item.
-      CATCH cx_sy_open_sql_db.
-        RAISE EXCEPTION TYPE zcx_mm_pac
-          EXPORTING textid = zcx_mm_pac=>db_insert_failed.
-    ENDTRY.
-  ENDMETHOD.
-
-
-  METHOD zif_mm_pac_item_repository~read_currencies.
-    SELECT waers FROM tcurc INTO TABLE @rt_waers.
-  ENDMETHOD.
-
-
-  METHOD zif_mm_pac_item_repository~read_plants.
-    SELECT werks FROM t001w INTO TABLE @rt_werks.
-  ENDMETHOD.
-
-
-  METHOD zif_mm_pac_item_repository~read_gl_accounts.
-    " SKB1 tem buffering de registo individual; com chave parcial (só BUKRS) o
-    " buffer não ajuda — ATC exige BYPASSING BUFFER (acesso directo à BD).
-    SELECT saknr FROM skb1
-      WHERE bukrs = @iv_bukrs
-      INTO TABLE @rt_saknr
-      BYPASSING BUFFER.
-  ENDMETHOD.
-
-
   METHOD zif_mm_pac_item_repository~normalize_uom.
     CALL FUNCTION 'CONVERSION_EXIT_CUNIT_INPUT'
       EXPORTING
@@ -137,8 +94,41 @@ CLASS zcl_mm_pac_item_repository IMPLEMENTATION.
   ENDMETHOD.
 
 
-  METHOD zif_mm_pac_item_repository~commit.
-    COMMIT WORK.
+  METHOD zif_mm_pac_item_repository~read_categories.
+    SELECT mandt, pac_year, pac_cat, pac_cat_desc, status,
+           valid_from, valid_to, ernam, erdat, erzet, aenam, aedat
+      FROM zmm_pac_catg
+      WHERE pac_year = @iv_year
+      INTO CORRESPONDING FIELDS OF TABLE @rt_cat.
+  ENDMETHOD.
+
+
+  METHOD zif_mm_pac_item_repository~read_currencies.
+    SELECT waers FROM tcurc INTO TABLE @rt_waers.
+  ENDMETHOD.
+
+
+  METHOD zif_mm_pac_item_repository~read_gl_accounts.
+    " SKB1 tem buffering de registo individual; com chave parcial (só BUKRS) o
+    " buffer não ajuda — ATC exige BYPASSING BUFFER (acesso directo à BD).
+    SELECT saknr FROM skb1
+      WHERE bukrs = @iv_bukrs
+      INTO TABLE @rt_saknr
+      BYPASSING BUFFER.
+  ENDMETHOD.
+
+
+  METHOD zif_mm_pac_item_repository~read_plants.
+    SELECT werks FROM t001w INTO TABLE @rt_werks.
+  ENDMETHOD.
+
+
+  METHOD zif_mm_pac_item_repository~read_subcategories.
+    SELECT mandt, pac_year, pac_subcat, pac_cat, pac_subcat_desc,
+           valid_from, valid_to, ernam, erdat, aenam, aedat, erzet
+      FROM zmm_pac_subcatg
+      WHERE pac_year = @iv_year
+      INTO CORRESPONDING FIELDS OF TABLE @rt_subcat.
   ENDMETHOD.
 
 
@@ -146,4 +136,15 @@ CLASS zcl_mm_pac_item_repository IMPLEMENTATION.
     ROLLBACK WORK.
   ENDMETHOD.
 
+
+  METHOD zif_mm_pac_item_repository~unlock_year.
+    DATA lv_varkey TYPE rstable-varkey.
+    lv_varkey = iv_year.
+    CALL FUNCTION 'DEQUEUE_E_TABLE'
+      EXPORTING
+        mode_rstable = 'E'
+        tabname      = c_tab
+        varkey       = lv_varkey
+        _scope       = '1'.
+  ENDMETHOD.
 ENDCLASS.

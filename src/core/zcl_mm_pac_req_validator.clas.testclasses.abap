@@ -122,3 +122,4 @@ CLASS ltc_req_validator IMPLEMENTATION.
 
 ENDCLASS.
 *"* use this source file for your ABAP unit test classes
+*"* use this source file for your ABAP unit test classes
