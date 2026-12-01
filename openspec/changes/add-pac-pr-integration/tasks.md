@@ -30,16 +30,23 @@ mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 
 ## 5. Defeitos encontrados em revisão (2026-12-01)
 
-- [ ] 5.1 **Campos PAC editáveis em exibição (ME53N / ME52N→exibir)** — subtela do enhancement
+- [x] 5.1 **Campos PAC editáveis em exibição (ME53N / ME52N→exibir)** — subtela do enhancement
       MEREQ001 (`SAPLXM02`, ecrã `0111`, ligada em `SAPLMEGUI`/0014, área `SUB0`), pacote `ZMM`.
-      **Causa:** `gv_aktyp` (`ZXM02TOP`) é declarado mas **nunca atribuído** no exit
-      `EXIT_SAPLMEREQ_001` (include `ZXM02U01`); e o PBO `pbo_preenche_textos_0111`
-      (`ZXM02O01`) só faz `screen-input = 0` no botão `ASSIG_PAC`, não nos campos de dados.
-      Resultado: o modo exibição nunca é detectado e os campos ficam sempre editáveis.
-      **Correcção (SE80; transporta com a M4):**
-      1. `ZXM02U01` — popular o modo a partir do item:
-         `gv_aktyp = SWITCH #( im_req_item->get_activity( ) WHEN '01' THEN 'H' WHEN '02' THEN 'V' WHEN '03' THEN 'A' ELSE 'A' ).`
-         (`GET_ACTIVITY`/`AKTVT`: 01 criar, 02 modificar, 03 exibir; default `'A'` = só leitura, seguro; reflecte o toggle exibir/modificar do ME52N).
+      **Resolvido em DEV (2026-12-01):** ME53N bloqueado e com valores visíveis; ME52N editável.
+      **Causa:** `gv_aktyp` (`ZXM02TOP`) declarado mas **nunca atribuído** no exit
+      `EXIT_SAPLMEREQ_001` (`ZXM02U01`); o PBO `pbo_preenche_textos_0111` (`ZXM02O01`) só
+      desligava o botão `ASSIG_PAC`, não os campos; e o campo **Exercício** no dynpro 0111
+      tinha "Entrada" mas não "Saída" → ficava vazio quando posto em só-leitura.
+      **Correcção (SE80/SE51; transporta com a M4):**
+      1. `ZXM02U01` — popular o modo directamente (o `GET_ACTIVITY( )` já devolve `H`/`V`/`A`,
+         **sem conversão**; reflecte o toggle exibir/modificar do ME52N):
+         ```abap
+         gv_aktyp = 'A'.                               " default: só leitura (seguro)
+         IF im_req_item IS BOUND.
+           gv_aktyp = im_req_item->get_activity( ).    " ja devolve H / V / A
+           ...
+         ENDIF.
+         ```
       2. `ZXM02O01` (PBO 0111) — desligar todos os campos em exibição:
          ```abap
          LOOP AT SCREEN.
@@ -51,5 +58,7 @@ mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
            MODIFY SCREEN.
          ENDLOOP.
          ```
-      **Verificação:** ME53N → campos PAC bloqueados; ME51N/52N (modificar) → editáveis; botão "Atribuir item" só activo com subcategoria preenchida.
+      3. **Dynpro 0111 (SE51):** o campo Exercício (`ZMM_PAC_CATG-PAC_YEAR`) precisa do atributo
+         **"Saída" (Output)** marcado (senão fica vazio em só-leitura); confirmar que todos os
+         campos PAC têm Entrada + Saída.
       **Nota:** clarifica a 3.2 — a subtela PAC visível é a `0111` (MEREQ001), não a 9900/9903 da tabstrip `ZME51N_HEADER_ENHM`.
