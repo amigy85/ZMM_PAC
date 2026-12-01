@@ -42,7 +42,7 @@ auditada e com motivo registado.
   `ZCL_MM_PAC_LOG` / `ZCX_MM_PAC`.
 - **Possível alteração DDIC** para guardar o motivo (D3-02): ou um novo campo
   `STATUS_REASON` em `ZMM_PAC_CATG`/`ZMM_PAC_ITEM` (reactivação das tabelas + data
-  element novo), ou uma **tabela de histórico** `ZMM_PAC_STATUS_LOG` nova.
+  element novo), ou uma **tabela de histórico** `ZMM_PAC_LOG` nova.
 - **Objectos novos previstos:** validador de transições (`ZCL_MM_PAC_LIFECYCLE` + testes),
   métodos de actualização/bloqueio no repositório, interface de manutenção (SM30+evento
   **ou** programa próprio — D3-01), mensagens novas na `ZMM_PAC`, e eventualmente a
@@ -74,7 +74,7 @@ auditada e com motivo registado.
 | ID | Decisão | Recomendação | Quem decide | Estado |
 |---|---|---|---|---|
 | D3-01 (= D-04) | Interface de manutenção: SM30 ou programa próprio | Programa próprio OO, coerente com a arquitectura testável (ADR-04) | Equipa SAP | **decidida (2026-11-30): programa próprio `ZMM_PAC_MAINT`** |
-| D3-02 | Onde persistir o **motivo** da transição (as tabelas não têm campo) | Tabela de histórico (motivo + estado origem/destino + quem/quando) | Aprovisionamento + SAP | **decidida (2026-11-30): tabela `ZMM_PAC_STATUS_LOG`** |
+| D3-02 | Onde persistir o **motivo** da transição (as tabelas não têm campo) | Tabela de histórico (motivo + estado origem/destino + quem/quando) | Aprovisionamento + SAP | **decidida (2026-11-30): tabela `ZMM_PAC_LOG`** (GUID) |
 | D3-03 | Âmbito: só categorias ou categorias + itens | Ambos (o `D→A` do item desbloqueia o ME51N) | Aprovisionamento | **decidida (2026-11-30): categorias + itens** |
 | D3-04 | Transições que exigem motivo | Categoria `A→I` e `I→A`; item `→B`, `→C`, `→F` (o `D→A` não exige) | Aprovisionamento | pendente (não bloqueia) |
 | D3-05 | A manutenção pode alterar valor/quantidade/centro/conta do item? | Sim, com as mesmas validações de dados-mestre do upload (D5-08) | Aprovisionamento | pendente (não bloqueia) |

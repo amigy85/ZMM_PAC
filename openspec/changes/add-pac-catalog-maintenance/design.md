@@ -50,8 +50,8 @@ limpamente a matriz nem o popup de motivo, e o ALV de SM30 não cabe no padrão 
 **Bloqueia o apply.**
 
 ### D3-02 — Persistência do motivo: tabela de histórico (recomendado)
-As tabelas não têm campo de motivo. Recomendado: **tabela nova `ZMM_PAC_STATUS_LOG`**
-(chave `MANDT + LOG_ID` ou `MANDT + PAC_YEAR + OBJ_TYPE + OBJ_KEY + SEQNR`), com
+As tabelas não têm campo de motivo. Recomendado: **tabela nova `ZMM_PAC_LOG`**
+(chave `MANDT + LOG_ID`, GUID), com
 `OBJ_TYPE` (CATG/ITEM), chave do objecto, `STATUS_FROM`, `STATUS_TO`, `REASON`,
 `AENAM`, `AEDAT`, `AEZET`. Vantagens: histórico completo de todas as transições, não
 reactiva as tabelas existentes, o motivo fica sempre registado. Alternativas rejeitadas:
@@ -84,7 +84,7 @@ ZMM_PAC_MAINT (PROG) ──► ZCL_MM_PAC_MAINT (orquestrador prepare/write/rele
 | `ZCL_MM_PAC_MAINT_REPOSITORY` | CLAS | Implementação Open SQL + `ENQUEUE` por ano | Não (integração) |
 | `ZCL_MM_PAC_MAINT` | CLAS | Orquestração `prepare`/`write`/`release`; confirmação/motivo no programa | **Sim** (duplos) |
 | `ZMM_PAC_MAINT` | PROG | Ecrã, ALV/detalhe, popup de motivo | Não (fino) |
-| `ZMM_PAC_STATUS_LOG` | TABL | Histórico de transições com motivo (D3-02) | — |
+| `ZMM_PAC_LOG` | TABL | Histórico de transições com motivo (D3-02; nome ≤ 16 car.) | — |
 
 **Regras herdadas (invioláveis):** `COMMIT WORK` só no repositório, sem `AND WAIT`; zona
 sem diálogos entre a primeira escrita e o commit; bloqueio antes de ler/gravar; auditoria
@@ -104,7 +104,7 @@ para manutenção (`ACTVT 02`); `113` nada alterado; `114` alterações gravadas
   da M1/M5, impedindo colisão upload↔manutenção do mesmo ano.
 
 ## Entrega abapGit
-Objectos nos pacotes existentes: `ZMM_PAC_DATA` (TABL `ZMM_PAC_STATUS_LOG`, data
+Objectos nos pacotes existentes: `ZMM_PAC_DATA` (TABL `ZMM_PAC_LOG`, data
 elements/domínio de motivo e de tipo de objecto, mensagens), `ZMM_PAC_CORE` (INTF/CLAS),
 `ZMM_PAC_UI` (PROG, TRAN). Objecto de autorização `ZMM_PAC` já existe (acrescentar/activar
 `ACTVT 02`). Metafiles por `abapgit_meta.py`; `TABL`/`MSAG` pelos moldes; `.abap` sem BOM.
@@ -112,6 +112,8 @@ elements/domínio de motivo e de tipo de objecto, mensagens), `ZMM_PAC_CORE` (IN
 ## Open Questions
 - D3-04 (transições que exigem motivo) e D3-05 (manutenção altera valor/centro/conta do
   item?) — não bloqueiam o apply, mas confirmam o âmbito da UI e do validador.
-- ~~Chave da `ZMM_PAC_STATUS_LOG`~~ — **decidida (2026-11-30): GUID `LOG_ID` com
-  `SYSUUID_X16`**, seguindo a tabela de log do repo `ZFI_H2H`. Serialização das tabelas
+- ~~Chave da `ZMM_PAC_LOG`~~ — **decidida (2026-11-30): GUID `LOG_ID` com
+  `SYSUUID_X16`**, seguindo a tabela de log do repo `ZFI_H2H`. Nome da tabela encurtado
+  de `ZMM_PAC_STATUS_LOG` (18 car.) para **`ZMM_PAC_LOG`** (limite DDIC de 16 car.).
+  Serialização das tabelas
   e domínios segue os moldes desse repo (sem `MAINFLAG`, `TABKAT 1`, `DD07V_TAB`).
