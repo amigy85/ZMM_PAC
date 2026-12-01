@@ -17,7 +17,7 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 ## 2. Núcleo
 - [x] 2.1 `ZIF_MM_PAC_MAINT_REPOSITORY` (read_category/read_item, lock/unlock ano, update_category/update_item, log_transition, commit, rollback) — activa no DEV (2026-12-01) [REQ-41..REQ-46]
 - [x] 2.2 `ZCL_MM_PAC_LIFECYCLE` (matriz de transições categoria + item; exigência de motivo) — 12 ABAP Unit verdes via ARC-1, activo no DEV (2026-11-30) [REQ-42, REQ-43, REQ-44, REQ-45]
-- [ ] 2.3 `ZCL_MM_PAC_MAINT_REPOSITORY` (Open SQL; `ENQUEUE/DEQUEUE` por ano; `AENAM/AEDAT`; log do motivo; sem commit no update) — activo [REQ-41, REQ-46]
+- [x] 2.3 `ZCL_MM_PAC_MAINT_REPOSITORY` (Open SQL; `ENQUEUE/DEQUEUE` das duas tabelas por ano; `UPDATE … FROM` preserva auditoria de criação; `log_transition` gera GUID e `INSERT ZMM_PAC_LOG`; commit sem `AND WAIT`) — activo no DEV, sintaxe verde via ARC-1 (2026-12-01) [REQ-41, REQ-46]
 - [x] 2.4 `ZCL_MM_PAC_MAINT` orquestrador (valida transição, grava sob bloqueio, histórico, commit) + 8 testes por duplo (promoção, descrição-só, motivo em falta, transição inválida, não encontrado, erro de BD→rollback, ano bloqueado, inactivar categoria) — 8/8 verdes via ARC-1 (2026-12-01) [REQ-40..REQ-46]
 
 ## 3. Interface
