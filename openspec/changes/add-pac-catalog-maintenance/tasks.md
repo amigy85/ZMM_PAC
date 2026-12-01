@@ -25,8 +25,8 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93 → `SAPLZMM_PAC_UI`/9000) **criada e verificada** via ARC-1; 3.º botão no `ZMM_PAC_MENU` acrescentado no código (ucomm `MANT`) — falta criar o símbolo de texto `P03` (SE38) e activar/stage [ADR-05]
 
 ## 4. Verificação
-- [ ] 4.1 ABAP Unit do lifecycle e do orquestrador verdes, sem regressão nos testes da M1/M5/M4 [REQ-40..REQ-47]
-- [ ] 4.2 ATC sem findings P1/P2 nos objectos novos/alterados
+- [x] 4.1 ABAP Unit de toda a suite verde via ARC-1 (2026-12-01): lifecycle 12 + maint 8 (M3) + M1 36 + M5 31 + M4 7 = **94/94**, sem regressão [REQ-40..REQ-47]
+- [~] 4.2 ATC (ARC-1, 2026-12-01): **classes/tabela/domínios sem P1/P2** (só P3 `ROLLBACK WORK` no repositório, esperado). **FUGR `ZMM_PAC_UI`**: P1 campo `MOTIVO` scrollable (ecrã 9000) + P2 de usabilidade (barra de menu S9000, alinhamento do quadro, ícone no botão) — a corrigir em SE51/SE41; 2× `MESSAGE WITH` (P3) são do ecrã legado 9903 (M4)
 - [ ] 4.3 Testes manuais em DEV: corrigir descrição; `A→I` e `I→A` de categoria com motivo; `D→A`, `A→B`, `A→F` de item; transição inválida (`F→A`) rejeitada; motivo em falta rejeitado; categoria `I` passa a bloquear no ME51N (REQ-47) [REQ-41..REQ-47]
 - [ ] 4.4 `abapgit_meta.py check` sem erros; pull limpo no DEV
 
