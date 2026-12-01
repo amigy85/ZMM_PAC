@@ -195,7 +195,9 @@ CLASS lcl_app IMPLEMENTATION.
     ENDIF.
 
     " Reutiliza o repositorio do nucleo (campos explicitos, sem SELECT *)
-    NEW zcl_mm_pac_maint_repository( )->read_item(
+    DATA lo_repo TYPE REF TO zif_mm_pac_maint_repository.
+    lo_repo = NEW zcl_mm_pac_maint_repository( ).
+    lo_repo->read_item(
       EXPORTING iv_year   = p_gjahr
                 iv_subcat = p_subcat
                 iv_item   = p_item
@@ -209,8 +211,7 @@ CLASS lcl_app IMPLEMENTATION.
     t_estact = |{ estado_icone( gs_item-status ) } { estado_texto( gs_item-status ) }|.
 
     IF gs_item-aenam IS NOT INITIAL.
-      t_audit = |{ TEXT-a01 } { gs_item-aenam } - | &&
-                |{ gs_item-aedat DATE = USER } { gs_item-aezet TIME = USER }|.
+      t_audit = |{ TEXT-a01 } { gs_item-aenam } - { gs_item-aedat DATE = USER }|.
     ENDIF.
 
     DATA(lv_key) = |{ p_gjahr }/{ p_subcat }/{ p_item }|.
