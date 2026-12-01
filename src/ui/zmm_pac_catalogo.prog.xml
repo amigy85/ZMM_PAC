@@ -10,45 +10,239 @@
     <UCCHECK>X</UCCHECK>
    </PROGDIR>
    <TPOOL>
-    <item><ID>I</ID><KEY>B01</KEY><ENTRY>Identificação do item PAC</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>B02</KEY><ENTRY>Estado do item</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>B03</KEY><ENTRY>Opções de execução</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>F01</KEY><ENTRY>Exercício do PAC</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F02</KEY><ENTRY>Categoria</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F03</KEY><ENTRY>Subcategoria</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F04</KEY><ENTRY>Nº do item PAC</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F05</KEY><ENTRY>Estado actual</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F06</KEY><ENTRY>Novo estado</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>F07</KEY><ENTRY>Motivo da alteração</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>A01</KEY><ENTRY>Última alteração:</ENTRY><LENGTH>30</LENGTH></item>
-    <item><ID>I</ID><KEY>K01</KEY><ENTRY>Itens da subcategoria</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>K11</KEY><ENTRY>Listar todos os itens da subcategoria</ENTRY><LENGTH>50</LENGTH></item>
-    <item><ID>I</ID><KEY>K02</KEY><ENTRY>Limpar</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>K12</KEY><ENTRY>Limpar campos da tela</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>M01</KEY><ENTRY>Categoria</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M02</KEY><ENTRY>Subcategoria</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M03</KEY><ENTRY>Item PAC não encontrado</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M04</KEY><ENTRY>Seleccione o novo estado</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M05</KEY><ENTRY>O novo estado é igual ao estado actual</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M06</KEY><ENTRY>Indique o motivo (mínimo</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M07</KEY><ENTRY>caracteres)</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M08</KEY><ENTRY>Ajuda de pesquisa indisponível</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M09</KEY><ENTRY>não existe no exercício</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M10</KEY><ENTRY>não existe em</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M11</KEY><ENTRY>Sem itens para esta subcategoria</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M12</KEY><ENTRY>Erro ao gravar. Nenhuma alteração efectuada</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>M13</KEY><ENTRY>Item</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>Q00</KEY><ENTRY>Alterar estado do item PAC</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>Q01</KEY><ENTRY>Alterar o item</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>I</ID><KEY>Q02</KEY><ENTRY>de</ENTRY><LENGTH>10</LENGTH></item>
-    <item><ID>I</ID><KEY>Q03</KEY><ENTRY>para</ENTRY><LENGTH>10</LENGTH></item>
-    <item><ID>I</ID><KEY>Q04</KEY><ENTRY>Confirmar</ENTRY><LENGTH>20</LENGTH></item>
-    <item><ID>I</ID><KEY>Q05</KEY><ENTRY>Cancelar</ENTRY><LENGTH>20</LENGTH></item>
-    <item><ID>I</ID><KEY>S01</KEY><ENTRY>Estado alterado com sucesso - item</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>S02</KEY><ENTRY>Simulação OK (nada gravado) - item</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>I</ID><KEY>S03</KEY><ENTRY>Operação cancelada pelo utilizador</ENTRY><LENGTH>60</LENGTH></item>
-    <item><ID>S</ID><KEY>P_TEST</KEY><ENTRY>Modo de teste (não grava)</ENTRY><LENGTH>40</LENGTH></item>
-    <item><ID>R</ID><ENTRY>PAC - Manutenção do catálogo</ENTRY><LENGTH>40</LENGTH></item>
+    <item>
+     <ID>I</ID>
+     <KEY>B01</KEY>
+     <ENTRY>Identificação do item PAC</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>B02</KEY>
+     <ENTRY>Estado do item</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>B03</KEY>
+     <ENTRY>Opções de execução</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F01</KEY>
+     <ENTRY>Exercício do PAC</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F02</KEY>
+     <ENTRY>Categoria</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F03</KEY>
+     <ENTRY>Subcategoria</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F04</KEY>
+     <ENTRY>Nº do item PAC</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F05</KEY>
+     <ENTRY>Estado actual</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F06</KEY>
+     <ENTRY>Novo estado</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>F07</KEY>
+     <ENTRY>Motivo da alteração</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>A01</KEY>
+     <ENTRY>Última alteração:</ENTRY>
+     <LENGTH>30</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>K01</KEY>
+     <ENTRY>Itens da subcategoria</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>K11</KEY>
+     <ENTRY>Listar todos os itens da subcategoria</ENTRY>
+     <LENGTH>50</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>K02</KEY>
+     <ENTRY>Limpar</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>K12</KEY>
+     <ENTRY>Limpar campos da tela</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M01</KEY>
+     <ENTRY>Categoria</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M02</KEY>
+     <ENTRY>Subcategoria</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M03</KEY>
+     <ENTRY>Item PAC não encontrado</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M04</KEY>
+     <ENTRY>Seleccione o novo estado</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M05</KEY>
+     <ENTRY>O novo estado é igual ao estado actual</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M06</KEY>
+     <ENTRY>Indique o motivo (mínimo</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M07</KEY>
+     <ENTRY>caracteres)</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M08</KEY>
+     <ENTRY>Ajuda de pesquisa indisponível</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M09</KEY>
+     <ENTRY>não existe no exercício</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M10</KEY>
+     <ENTRY>não existe em</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M11</KEY>
+     <ENTRY>Sem itens para esta subcategoria</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M12</KEY>
+     <ENTRY>Erro ao gravar. Nenhuma alteração efectuada</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>M13</KEY>
+     <ENTRY>Item</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q00</KEY>
+     <ENTRY>Alterar estado do item PAC</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q01</KEY>
+     <ENTRY>Alterar o item</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q02</KEY>
+     <ENTRY>de</ENTRY>
+     <LENGTH>10</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q03</KEY>
+     <ENTRY>para</ENTRY>
+     <LENGTH>10</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q04</KEY>
+     <ENTRY>Confirmar</ENTRY>
+     <LENGTH>20</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>Q05</KEY>
+     <ENTRY>Cancelar</ENTRY>
+     <LENGTH>20</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>S01</KEY>
+     <ENTRY>Estado alterado com sucesso - item</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>S02</KEY>
+     <ENTRY>Simulação OK (nada gravado) - item</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>I</ID>
+     <KEY>S03</KEY>
+     <ENTRY>Operação cancelada pelo utilizador</ENTRY>
+     <LENGTH>60</LENGTH>
+    </item>
+    <item>
+     <ID>S</ID>
+     <KEY>P_TEST</KEY>
+     <ENTRY>Modo de teste (não grava)</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
+    <item>
+     <ID>R</ID>
+     <ENTRY>PAC - Manutenção do catálogo</ENTRY>
+     <LENGTH>40</LENGTH>
+    </item>
    </TPOOL>
   </asx:values>
  </asx:abap>
