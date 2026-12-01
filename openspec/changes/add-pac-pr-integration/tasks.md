@@ -27,3 +27,29 @@ mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [ ] 4.2 ATC sem findings P1/P2 nos objectos novos/alterados
 - [ ] 4.3 Testes manuais em DEV (ME51N/ME52N): item inexistente→erro; subcat/ano trocados→erro; categoria inactiva→erro; item em `D`→erro; `KNTTP='K'` sem PAC→erro; item opcional sem PAC→grava; atribuição válida→grava; legado `AFNAM`/`BEDNR` intacto [REQ-30..REQ-35]
 - [ ] 4.4 `abapgit_meta.py check` sem erros; pull limpo no DEV (validador + `MSAG`)
+
+## 5. Defeitos encontrados em revisão (2026-12-01)
+
+- [ ] 5.1 **Campos PAC editáveis em exibição (ME53N / ME52N→exibir)** — subtela do enhancement
+      MEREQ001 (`SAPLXM02`, ecrã `0111`, ligada em `SAPLMEGUI`/0014, área `SUB0`), pacote `ZMM`.
+      **Causa:** `gv_aktyp` (`ZXM02TOP`) é declarado mas **nunca atribuído** no exit
+      `EXIT_SAPLMEREQ_001` (include `ZXM02U01`); e o PBO `pbo_preenche_textos_0111`
+      (`ZXM02O01`) só faz `screen-input = 0` no botão `ASSIG_PAC`, não nos campos de dados.
+      Resultado: o modo exibição nunca é detectado e os campos ficam sempre editáveis.
+      **Correcção (SE80; transporta com a M4):**
+      1. `ZXM02U01` — popular o modo a partir do item:
+         `gv_aktyp = SWITCH #( im_req_item->get_activity( ) WHEN '01' THEN 'H' WHEN '02' THEN 'V' WHEN '03' THEN 'A' ELSE 'A' ).`
+         (`GET_ACTIVITY`/`AKTVT`: 01 criar, 02 modificar, 03 exibir; default `'A'` = só leitura, seguro; reflecte o toggle exibir/modificar do ME52N).
+      2. `ZXM02O01` (PBO 0111) — desligar todos os campos em exibição:
+         ```abap
+         LOOP AT SCREEN.
+           IF gv_aktyp = 'A'.
+             screen-input = 0.
+           ELSEIF screen-name = 'ASSIG_PAC' AND zmm_pac_subcatg-pac_subcat IS INITIAL.
+             screen-input = 0.
+           ENDIF.
+           MODIFY SCREEN.
+         ENDLOOP.
+         ```
+      **Verificação:** ME53N → campos PAC bloqueados; ME51N/52N (modificar) → editáveis; botão "Atribuir item" só activo com subcategoria preenchida.
+      **Nota:** clarifica a 3.2 — a subtela PAC visível é a `0111` (MEREQ001), não a 9900/9903 da tabstrip `ZME51N_HEADER_ENHM`.
