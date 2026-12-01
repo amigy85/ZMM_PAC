@@ -65,8 +65,11 @@ CLASS ltc_maint DEFINITION FINAL FOR TESTING
   RISK LEVEL HARMLESS.
 
   PRIVATE SECTION.
-    DATA mo_repo TYPE REF TO ltd_repo.
-    METHODS make_cut RETURNING VALUE(ro) TYPE REF TO zcl_mm_pac_maint.
+    DATA:
+      mo_repo TYPE REF TO ltd_repo,
+      mo_cut  TYPE REF TO zcl_mm_pac_maint.
+
+    METHODS setup.
     METHODS given_item
       IMPORTING iv_status TYPE zmm_pacitem_status.
     METHODS given_category
@@ -84,9 +87,9 @@ ENDCLASS.
 
 CLASS ltc_maint IMPLEMENTATION.
 
-  METHOD make_cut.
+  METHOD setup.
     mo_repo = NEW #( ).
-    ro = NEW #( mo_repo ).
+    mo_cut  = NEW #( mo_repo ).
   ENDMETHOD.
 
   METHOD given_item.
@@ -104,7 +107,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD item_promote_commits.
     given_item( 'D' ).
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Antiga' iv_status = 'A' iv_reason = '' ).
     cl_abap_unit_assert=>assert_true( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = mo_repo->mv_updates exp = 1 ).
@@ -115,7 +118,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD item_desc_only_no_log.
     given_item( 'A' ).
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Nova descricao' iv_status = 'A' iv_reason = '' ).
     cl_abap_unit_assert=>assert_true( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = mo_repo->mv_updates exp = 1 ).
@@ -125,7 +128,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD item_block_needs_reason.
     given_item( 'A' ).
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Antiga' iv_status = 'B' iv_reason = '' ).
     cl_abap_unit_assert=>assert_false( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = rs-msgno exp = '111' ).
@@ -136,7 +139,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD item_invalid_no_write.
     given_item( 'F' ).
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Antiga' iv_status = 'A' iv_reason = 'x' ).
     cl_abap_unit_assert=>assert_false( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = rs-msgno exp = '110' ).
@@ -145,7 +148,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD item_not_found.
     mo_repo->mv_item_found = abap_false.
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '09999' iv_desc = 'x' iv_status = 'A' iv_reason = '' ).
     cl_abap_unit_assert=>assert_false( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = mo_repo->mv_commits exp = 0 ).
@@ -155,7 +158,7 @@ CLASS ltc_maint IMPLEMENTATION.
   METHOD item_db_error_rolls_back.
     given_item( 'D' ).
     mo_repo->mv_raise_db = abap_true.
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Antiga' iv_status = 'A' iv_reason = '' ).
     cl_abap_unit_assert=>assert_false( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = rs-msgno exp = '063' ).
@@ -167,7 +170,7 @@ CLASS ltc_maint IMPLEMENTATION.
   METHOD year_locked_no_write.
     given_item( 'D' ).
     mo_repo->mv_raise_lock = abap_true.
-    DATA(rs) = make_cut( )->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
+    DATA(rs) = mo_cut->change_item( iv_year = '2026' iv_subcat = 'PAC-E065.1'
       iv_item = '00001' iv_desc = 'Antiga' iv_status = 'A' iv_reason = '' ).
     cl_abap_unit_assert=>assert_false( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = rs-msgno exp = '115' ).
@@ -177,7 +180,7 @@ CLASS ltc_maint IMPLEMENTATION.
 
   METHOD cat_deactivate_commits.
     given_category( 'A' ).
-    DATA(rs) = make_cut( )->change_category( iv_year = '2026' iv_cat = 'PAC-E065'
+    DATA(rs) = mo_cut->change_category( iv_year = '2026' iv_cat = 'PAC-E065'
       iv_desc = 'Antiga' iv_status = 'I' iv_reason = 'Reestruturacao' ).
     cl_abap_unit_assert=>assert_true( rs-ok ).
     cl_abap_unit_assert=>assert_equals( act = mo_repo->mv_updates exp = 1 ).
