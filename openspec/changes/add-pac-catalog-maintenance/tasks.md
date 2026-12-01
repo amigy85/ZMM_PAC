@@ -21,8 +21,8 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [x] 2.4 `ZCL_MM_PAC_MAINT` orquestrador (valida transição, grava sob bloqueio, histórico, commit) + 8 testes por duplo (promoção, descrição-só, motivo em falta, transição inválida, não encontrado, erro de BD→rollback, ano bloqueado, inactivar categoria) — 8/8 verdes via ARC-1 (2026-12-01) [REQ-40..REQ-46]
 
 ## 3. Interface
-- [ ] 3.1 `ZMM_PAC_MAINT` (ecrã: ano; ALV/detalhe de categorias e itens; edição de descrição e status; popup de motivo quando exigido); textos no SE38 [REQ-41..REQ-45]
-- [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93) e 3.º botão no `ZMM_PAC_MENU`; `.tran.xml` + TPOOL serializados [ADR-05]
+- [x] 3.1 Manutenção no FUGR `ZMM_PAC_UI`, ecrã-formulário 9000 (ano/cat/subcat/item + estado + motivo; F4 reutilizados; `status_9000`/`user_command_9000` → `ZCL_MM_PAC_MAINT`) — **D→A provado em DEV**: item 00002 `D→A`, `ZMM_PAC_LOG` escrito (GUID, motivo, auditoria), confirmado via ARC-1 (2026-12-01) [REQ-41..REQ-45]
+- [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93 → `SAPLZMM_PAC_UI`/9000) **criada e verificada** via ARC-1; 3.º botão no `ZMM_PAC_MENU` acrescentado no código (ucomm `MANT`) — falta criar o símbolo de texto `P03` (SE38) e activar/stage [ADR-05]
 
 ## 4. Verificação
 - [ ] 4.1 ABAP Unit do lifecycle e do orquestrador verdes, sem regressão nos testes da M1/M5/M4 [REQ-40..REQ-47]
