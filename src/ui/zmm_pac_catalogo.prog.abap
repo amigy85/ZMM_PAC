@@ -42,21 +42,21 @@ SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-b01.
     SELECTION-SCREEN COMMENT 1(24) TEXT-f02 FOR FIELD p_categ.
     SELECTION-SCREEN POSITION 27.
     PARAMETERS p_categ TYPE zmm_pac_item-pac_cat OBLIGATORY.
-    SELECTION-SCREEN COMMENT 50(40) t_categ.
+    SELECTION-SCREEN COMMENT 42(38) t_categ.
   SELECTION-SCREEN END OF LINE.
 
   SELECTION-SCREEN BEGIN OF LINE.
     SELECTION-SCREEN COMMENT 1(24) TEXT-f03 FOR FIELD p_subcat.
     SELECTION-SCREEN POSITION 27.
     PARAMETERS p_subcat TYPE zmm_pac_item-pac_subcat OBLIGATORY.
-    SELECTION-SCREEN COMMENT 50(40) t_subcat.
+    SELECTION-SCREEN COMMENT 42(38) t_subcat.
   SELECTION-SCREEN END OF LINE.
 
   SELECTION-SCREEN BEGIN OF LINE.
     SELECTION-SCREEN COMMENT 1(24) TEXT-f04 FOR FIELD p_item.
     SELECTION-SCREEN POSITION 27.
     PARAMETERS p_item TYPE zmm_pac_item-pac_item OBLIGATORY.
-    SELECTION-SCREEN COMMENT 50(40) t_item.
+    SELECTION-SCREEN COMMENT 42(38) t_item.
   SELECTION-SCREEN END OF LINE.
 SELECTION-SCREEN END OF BLOCK b1.
 
@@ -79,7 +79,7 @@ SELECTION-SCREEN BEGIN OF BLOCK b2 WITH FRAME TITLE TEXT-b02.
     PARAMETERS p_motiv TYPE zmm_pac_reason VISIBLE LENGTH 60 LOWER CASE.
   SELECTION-SCREEN END OF LINE.
 
-  SELECTION-SCREEN COMMENT /27(90) t_audit.
+  SELECTION-SCREEN COMMENT /27(50) t_audit.
 SELECTION-SCREEN END OF BLOCK b2.
 
 SELECTION-SCREEN BEGIN OF BLOCK b3 WITH FRAME TITLE TEXT-b03.
@@ -125,7 +125,8 @@ CLASS lcl_app DEFINITION FINAL.
         pac_item    TYPE zmm_pac_item-pac_item,
         description TYPE zmm_pac_item-description,
         status      TYPE zmm_pac_item-status,
-      END OF ty_item_alv.
+      END OF ty_item_alv,
+      ty_dselc_t TYPE STANDARD TABLE OF dselc WITH DEFAULT KEY.
 
     CLASS-DATA:
       gs_item     TYPE zmm_pac_item,
@@ -150,7 +151,7 @@ CLASS lcl_app DEFINITION FINAL.
       call_f4
         IMPORTING iv_retfield  TYPE dfies-fieldname
                   iv_dynpfield TYPE help_info-dynprofld
-                  it_mapping   TYPE dselc_t OPTIONAL
+                  it_mapping   TYPE ty_dselc_t OPTIONAL
         CHANGING  ct_values    TYPE STANDARD TABLE,
       show_itens_subcategoria,
       limpar.
@@ -359,7 +360,7 @@ CLASS lcl_app IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD call_f4.
-    DATA lt_mapping TYPE dselc_t.
+    DATA lt_mapping TYPE ty_dselc_t.
 
     lt_mapping = it_mapping.
     CALL FUNCTION 'F4IF_INT_TABLE_VALUE_REQUEST'
