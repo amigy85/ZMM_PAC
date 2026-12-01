@@ -86,7 +86,9 @@ CLASS zcl_mm_pac_maint IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        ls_catg-pac_cat_desc = iv_desc.
+        IF iv_desc IS NOT INITIAL.
+          ls_catg-pac_cat_desc = iv_desc.
+        ENDIF.
         ls_catg-status       = iv_status.
         ls_catg-aenam        = sy-uname.
         ls_catg-aedat        = sy-datum.
@@ -143,7 +145,9 @@ CLASS zcl_mm_pac_maint IMPLEMENTATION.
     ENDIF.
 
     TRY.
-        ls_item-description = iv_desc.
+        IF iv_desc IS NOT INITIAL.
+          ls_item-description = iv_desc.
+        ENDIF.
         ls_item-status      = iv_status.
         ls_item-aenam       = sy-uname.
         ls_item-aedat       = sy-datum.

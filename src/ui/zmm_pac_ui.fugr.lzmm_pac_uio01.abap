@@ -216,3 +216,50 @@ MODULE f4_categoria_9903 INPUT.
   CLEAR: zmm_pac_subcatg-pac_subcat, zmm_pac_subcatg-pac_subcat_desc.
 
 ENDMODULE.
+*&---------------------------------------------------------------------*
+*&      Module  STATUS_9000  OUTPUT   (manutencao do catalogo - mudanca 3)
+*&---------------------------------------------------------------------*
+MODULE status_9000 OUTPUT.
+  SET PF-STATUS 'S9000'.
+  SET TITLEBAR 'T9000'.
+ENDMODULE.
+*&---------------------------------------------------------------------*
+*&      Module  USER_COMMAND_9000  INPUT
+*&---------------------------------------------------------------------*
+*  Item preenchido -> manutencao de item (D/A/B/C/F); senao -> categoria (A/I).
+*  A descricao nao e alterada aqui (so estado); gv_estado/gv_motivo vem do ecra.
+MODULE user_command_9000 INPUT.
+  CASE gv_okcode.
+    WHEN 'BACK' OR 'EXIT' OR 'CANC'.
+      CLEAR gv_okcode.
+      LEAVE TO SCREEN 0.
+
+    WHEN 'EXEC'.
+      CLEAR gv_okcode.
+      DATA(lo_maint) = NEW zcl_mm_pac_maint( NEW zcl_mm_pac_maint_repository( ) ).
+      DATA ls_v TYPE zcl_mm_pac_maint=>ty_verdict.
+
+      IF zmm_pac_item-pac_item IS NOT INITIAL.
+        ls_v = lo_maint->change_item( iv_year   = zmm_pac_catg-pac_year
+                                      iv_subcat = zmm_pac_subcatg-pac_subcat
+                                      iv_item   = zmm_pac_item-pac_item
+                                      iv_desc   = space
+                                      iv_status = gv_estado
+                                      iv_reason = gv_motivo ).
+      ELSE.
+        ls_v = lo_maint->change_category( iv_year   = zmm_pac_catg-pac_year
+                                          iv_cat    = zmm_pac_catg-pac_cat
+                                          iv_desc   = space
+                                          iv_status = gv_estado
+                                          iv_reason = gv_motivo ).
+      ENDIF.
+
+      IF ls_v-ok = abap_true.
+        MESSAGE s114 WITH '1'.
+        CLEAR: gv_estado, gv_motivo.
+      ELSE.
+        MESSAGE ID 'ZMM_PAC' TYPE 'S' NUMBER ls_v-msgno
+                WITH ls_v-msgv1 ls_v-msgv2 DISPLAY LIKE 'E'.
+      ENDIF.
+  ENDCASE.
+ENDMODULE.
