@@ -21,7 +21,7 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [x] 2.4 `ZCL_MM_PAC_MAINT` orquestrador (valida transição, grava sob bloqueio, histórico, commit) + 8 testes por duplo (promoção, descrição-só, motivo em falta, transição inválida, não encontrado, erro de BD→rollback, ano bloqueado, inactivar categoria) — 8/8 verdes via ARC-1 (2026-12-01) [REQ-40..REQ-46]
 
 ## 3. Interface
-- [x] 3.1 Manutenção no FUGR `ZMM_PAC_UI`, ecrã-formulário 9000 (ano/cat/subcat/item + estado + motivo; F4 reutilizados; `status_9000`/`user_command_9000` → `ZCL_MM_PAC_MAINT`) — **D→A provado em DEV**: item 00002 `D→A`, `ZMM_PAC_LOG` escrito (GUID, motivo, auditoria), confirmado via ARC-1 (2026-12-01) [REQ-41..REQ-45]
+- [~] 3.1 UI de manutenção de item. **v1 (ecrã 9000 do FUGR)**: D→A provado em DEV (item 00002, `ZMM_PAC_LOG` escrito) via ARC-1. **v2 (adoptada): report `ZMM_PAC_CATALOGO`** (selection-screen do mockup: blocos, descrições, F4 encadeado, semáforo, listbox de estado, modo de teste), gravação pelo núcleo `ZCL_MM_PAC_MAINT` (sem UPDATE/AND WAIT; motivo→`ZMM_PAC_LOG`) — aguarda activação/teste; ecrã 9000 + módulos `*_9000` a deprecar [REQ-41..REQ-45]
 - [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93 → `SAPLZMM_PAC_UI`/9000) **criada e verificada** via ARC-1; 3.º botão no `ZMM_PAC_MENU` acrescentado no código (ucomm `MANT`) — falta criar o símbolo de texto `P03` (SE38) e activar/stage [ADR-05]
 
 ## 4. Verificação
