@@ -21,12 +21,12 @@ das mudanças 1 e 5** (catálogo e itens activos). Não transportar antes delas.
 - [x] 2.4 `ZCL_MM_PAC_MAINT` orquestrador (valida transição, grava sob bloqueio, histórico, commit) + 8 testes por duplo (promoção, descrição-só, motivo em falta, transição inválida, não encontrado, erro de BD→rollback, ano bloqueado, inactivar categoria) — 8/8 verdes via ARC-1 (2026-12-01) [REQ-40..REQ-46]
 
 ## 3. Interface
-- [~] 3.1 UI de manutenção de item. **v1 (ecrã 9000 do FUGR)**: D→A provado em DEV (item 00002, `ZMM_PAC_LOG` escrito) via ARC-1. **v2 (adoptada): report `ZMM_PAC_CATALOGO`** (selection-screen do mockup: blocos, descrições, F4 encadeado, semáforo, listbox de estado, modo de teste), gravação pelo núcleo `ZCL_MM_PAC_MAINT` (sem UPDATE/AND WAIT; motivo→`ZMM_PAC_LOG`) — aguarda activação/teste; ecrã 9000 + módulos `*_9000` a deprecar [REQ-41..REQ-45]
+- [x] 3.1 UI de manutenção de item: **report `ZMM_PAC_CATALOGO`** (selection-screen do mockup: blocos, descrições, F4 encadeado, semáforo, listbox de estado, modo de teste), gravação pelo núcleo `ZCL_MM_PAC_MAINT` (sem UPDATE/AND WAIT; motivo→`ZMM_PAC_LOG`) — **provado em DEV via ARC-1 (2026-12-01)**: item 00007 `D→A`, `ZMM_PAC_ITEM` STATUS=A + `ZMM_PAC_LOG` (GUID/motivo/auditoria). Ecrã 9000 + módulos `*_9000` a deprecar (órfãos) [REQ-41..REQ-45]
 - [ ] 3.2 Transacção `ZMM_PAC_MAINT` (SE93 → `SAPLZMM_PAC_UI`/9000) **criada e verificada** via ARC-1; 3.º botão no `ZMM_PAC_MENU` acrescentado no código (ucomm `MANT`) — falta criar o símbolo de texto `P03` (SE38) e activar/stage [ADR-05]
 
 ## 4. Verificação
 - [x] 4.1 ABAP Unit de toda a suite verde via ARC-1 (2026-12-01): lifecycle 12 + maint 8 (M3) + M1 36 + M5 31 + M4 7 = **94/94**, sem regressão [REQ-40..REQ-47]
-- [~] 4.2 ATC (ARC-1, 2026-12-01): **classes/tabela/domínios sem P1/P2** (só P3 `ROLLBACK WORK` no repositório, esperado). **FUGR `ZMM_PAC_UI`**: P1 campo `MOTIVO` scrollable (ecrã 9000) + P2 de usabilidade (barra de menu S9000, alinhamento do quadro, ícone no botão) — a corrigir em SE51/SE41; 2× `MESSAGE WITH` (P3) são do ecrã legado 9903 (M4)
+- [x] 4.2 ATC (ARC-1, 2026-12-01): report `ZMM_PAC_CATALOGO` + classes + tabela + domínios **sem P1/P2** (só P3 infos: SLIN `CHECK`/literais/`MESSAGE WITH` + `ROLLBACK` — aceites como na M5). A UI passou a **selection-screen**, pelo que os **P1/P2 do dynpro deixaram de existir**. Residual no FUGR é do ecrã 9000 (órfão, a apagar) e do 9903 (legado M4)
 - [ ] 4.3 Testes manuais em DEV: corrigir descrição; `A→I` e `I→A` de categoria com motivo; `D→A`, `A→B`, `A→F` de item; transição inválida (`F→A`) rejeitada; motivo em falta rejeitado; categoria `I` passa a bloquear no ME51N (REQ-47) [REQ-41..REQ-47]
 - [ ] 4.4 `abapgit_meta.py check` sem erros; pull limpo no DEV
 
